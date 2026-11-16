@@ -450,14 +450,14 @@ hex2bin() {
 }
 
 ############################
-# BIP39 反向校验: 词数∈{12,15,18,21,24} + 词表内 + 校验和正确
+# BIP39 反向校验: 词数∈{12,18,24} + 词表内 + 校验和正确
 ############################
 validate_mnemonic() {
     local phrase="$1"
     local -a words=()
     read -r -a words <<< "$phrase"
     local n=${#words[@]}
-    case "$n" in 12|15|18|21|24) ;; *) return 1 ;; esac
+    case "$n" in 12|18|24) ;; *) return 1 ;; esac
     if (( ${#WORD_INDEX[@]} == 0 )); then build_word_index; fi
     local full_bin="" w idx j b
     for w in "${words[@]}"; do
@@ -766,11 +766,10 @@ menu_decrypt() {
             ;;
     esac
     echo -e "${CYAN}=================================${NC}"
-    case "$original_blob" in
-        v1:*|"") if [[ "$original_blob" != v2:* && "$original_blob" != v3:* ]]; then
-            echo -e "\n${YELLOW}💡 格式升级提示：当前为旧版格式，推荐用主菜单【选项 2】重新加密升级为 v3 跨平台互通格式。${NC}"
-        fi;;
-    esac
+    # 旧版 (v1 无前缀) 密文解密成功后提示升级; v2/v3 不提示
+    if [[ "$original_blob" != v2:* && "$original_blob" != v3:* ]]; then
+        echo -e "\n${YELLOW}💡 格式升级提示：当前为旧版格式，推荐用主菜单【选项 2】重新加密升级为 v3 跨平台互通格式。${NC}"
+    fi
     unset pass out blob original_blob
     pause_return
 }
