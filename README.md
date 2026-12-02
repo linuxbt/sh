@@ -23,7 +23,7 @@ yum install -y curl
 ***
 ### 一键脚本
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/linuxbt/sh/main/k.sh && sh k.sh
+curl -fsSLO https://raw.githubusercontent.com/linuxbt/sh/main/k.sh && chmod +x k.sh && sh k.sh
 
 ```
 
